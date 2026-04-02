@@ -1,0 +1,11 @@
+{
+  "name": "nalong-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A self-owned web workbench rebuilt from an incomplete Claude Code source snapshot.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  }
+}

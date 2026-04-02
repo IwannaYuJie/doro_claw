@@ -1,0 +1,1000 @@
+/* ============================================
+ * 🌸 Nalong Workbench - 二次元动漫风格主题
+ * Phase 1: 色彩系统 + 基础布局
+ * ============================================ */
+
+/* ---------- 色彩变量系统 ---------- */
+:root {
+  /* 主色调 - 樱花粉系 */
+  --pink: #FF6B9D;
+  --pink-light: #FFB8D0;
+  --pink-glow: rgba(255, 107, 157, 0.25);
+
+  /* 辅助色 - 天空蓝系 */
+  --sky: #5B9FE8;
+  --sky-light: #A8D4FF;
+  --sky-glow: rgba(91, 159, 232, 0.2);
+
+  /* 点缀色 - 暖黄系 */
+  --honey: #FFD93D;
+  --honey-light: #FFF0B3;
+
+  /* 薰衣草紫 */
+  --lavender: #B794F6;
+  --lavender-light: #DCC8FF;
+  --lavender-glow: rgba(183, 148, 246, 0.2);
+
+  /* 薄荷绿 */
+  --mint: #6FDFB8;
+  --mint-light: #B8F0DD;
+
+  /* 背景色 */
+  --bg: linear-gradient(135deg, #FFF0F5 0%, #F0E6FF 35%, #E6F0FF 65%, #FFF5F5 100%);
+  --bg-soft: rgba(255, 255, 255, 0.6);
+
+  /* 面板色 - 白色半透明毛玻璃 */
+  --bg-panel: rgba(255, 255, 255, 0.72);
+  --bg-panel-hover: rgba(255, 255, 255, 0.85);
+
+  /* 边框 */
+  --line: rgba(255, 107, 157, 0.2);
+  --line-focus: rgba(91, 159, 232, 0.5);
+
+  /* 文字 */
+  --text: #2D3436;
+  --text-secondary: #636E72;
+  --muted: #95A5A6;
+
+  /* 阴影 */
+  --shadow: 0 8px 32px rgba(255, 107, 157, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 12px 40px rgba(255, 107, 157, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-btn: 0 4px 16px rgba(255, 107, 157, 0.3);
+
+  /* 过渡 */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ---------- 基础重置 ---------- */
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Body 基础样式 ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  background-attachment: fixed;
+  font-family: 'Nunito', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ---------- 装饰性噪点背景层 ---------- */
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  /* 用柔和的点点装饰代替噪点 */
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(255, 107, 157, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 20%, rgba(91, 159, 232, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(183, 148, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(255, 217, 61, 0.05) 0%, transparent 30%);
+}
+
+/* ---------- 装饰性浮动元素（通过伪元素实现）---------- */
+.noise::before {
+  content: '✨';
+  position: fixed;
+  top: 8%;
+  left: 5%;
+  font-size: 24px;
+  opacity: 0.4;
+  animation: float-sparkle 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.noise::after {
+  content: '🌸';
+  position: fixed;
+  top: 15%;
+  right: 8%;
+  font-size: 20px;
+  opacity: 0.3;
+  animation: float-sparkle 8s ease-in-out infinite 2s;
+  pointer-events: none;
+}
+
+/* ---------- Shell 主容器 ---------- */
+.shell {
+  position: relative;
+  padding: 20px;
+  z-index: 1;
+  animation: fadeInUp 0.6s var(--ease);
+}
+
+/* ---------- Topbar 顶部栏 ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+  padding: 22px 28px;
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg-panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* topbar 装饰性渐变条 */
+.topbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--sky), var(--lavender), var(--honey), var(--pink));
+  background-size: 200% 100%;
+  animation: rainbow-slide 4s linear infinite;
+}
+
+/* ---------- Eyebrow 标签 ---------- */
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--pink);
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---------- 标题 ---------- */
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1 {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(28px, 3.5vw, 48px);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--pink), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+h3 {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---------- 次要文字 ---------- */
+.subtle,
+.panel-head p,
+.project-meta,
+.task-meta,
+.web-link,
+.chat-message time {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* ---------- 统计卡片条 ---------- */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(110px, 1fr));
+  gap: 12px;
+  min-width: 340px;
+}
+
+/* ---------- 统计卡片 / 面板 / 工具块 共通样式 ---------- */
+.stat-card,
+.panel,
+.tool-block {
+  border: 1.5px solid var(--line);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.3s var(--ease);
+}
+
+/* ---------- 统计卡片 ---------- */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 18px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 统计卡片顶部装饰条 */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+
+.stat-card:nth-child(1)::before { background: linear-gradient(90deg, var(--mint), var(--sky)); }
+.stat-card:nth-child(2)::before { background: linear-gradient(90deg, var(--pink), var(--honey)); }
+.stat-card:nth-child(3)::before { background: linear-gradient(90deg, var(--lavender), var(--pink)); }
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-card span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-card strong {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 22px;
+  color: var(--text);
+}
+
+/* ---------- Workspace 三栏布局 ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 300px;
+  gap: 16px;
+  min-height: calc(100vh - 140px);
+}
+
+/* ---------- 面板基础 ---------- */
+.panel {
+  border-radius: 24px;
+  padding: 18px;
+  animation: fadeInUp 0.5s var(--ease);
+}
+
+.panel:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* ---------- 中间双栏 ---------- */
+.center-column {
+  display: grid;
+  grid-template-rows: minmax(300px, 1fr) minmax(320px, 1.05fr);
+  gap: 16px;
+}
+
+/* ---------- 面板头部 ---------- */
+.panel-head,
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* ============================================
+ * Phase 2: 按钮 / 输入框 / 表单 / 文件树 / Badge
+ * ============================================ */
+
+/* ---------- 按钮 / 输入框 / 文本域 基础 ---------- */
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* ---------- 主按钮样式 ---------- */
+button {
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 18px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  transition: all 0.25s var(--bounce);
+  box-shadow: var(--shadow-btn);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 按钮 hover 弹跳 + 闪光效果 */
+button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 24px rgba(255, 107, 157, 0.4);
+}
+
+button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 按钮闪光扫过动画 */
+button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+button:hover::after {
+  left: 120%;
+}
+
+/* ---------- Ghost 按钮（透明边框型）---------- */
+.ghost-btn {
+  color: var(--text-secondary);
+  background: rgba(183, 148, 246, 0.08);
+  border: 1.5px solid rgba(183, 148, 246, 0.25);
+  box-shadow: none;
+}
+
+.ghost-btn:hover {
+  background: rgba(183, 148, 246, 0.15);
+  color: var(--lavender);
+  box-shadow: 0 4px 12px rgba(183, 148, 246, 0.15);
+}
+
+/* ---------- 主要操作按钮 ---------- */
+.primary-btn {
+  min-width: 112px;
+  background: linear-gradient(135deg, var(--sky), var(--mint));
+}
+
+.primary-btn:hover {
+  box-shadow: 0 6px 24px rgba(91, 159, 232, 0.4);
+}
+
+/* ---------- 输入框 / 选择框 / 文本域 ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid rgba(183, 148, 246, 0.2);
+  border-radius: 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.25s var(--ease);
+  font-size: 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px var(--sky-glow), 0 2px 8px rgba(91, 159, 232, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+textarea {
+  resize: vertical;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23636E72' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+/* ---------- 表单堆叠布局 ---------- */
+.stacked-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* ---------- 滚动列表容器 ---------- */
+.tree-root,
+.search-results,
+.task-list,
+.web-results {
+  overflow: auto;
+  max-height: 34vh;
+  padding-right: 4px;
+}
+
+/* ---------- 文件树 ---------- */
+.tree-folder {
+  margin: 4px 0;
+}
+
+.tree-folder > summary {
+  list-style: none;
+}
+
+.tree-folder > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- 文件树项目 ---------- */
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+  padding: 7px 10px;
+  border-radius: 12px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  font-size: 13px;
+}
+
+.tree-item:hover {
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.08), rgba(183, 148, 246, 0.08));
+  transform: translateX(3px);
+}
+
+.tree-item.active {
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.15), rgba(91, 159, 232, 0.1));
+  border-left: 3px solid var(--pink);
+  font-weight: 600;
+}
+
+/* ---------- 文件树分组 ---------- */
+.tree-group,
+.tree-folder-body {
+  margin-left: 12px;
+  border-left: 2px dashed rgba(183, 148, 246, 0.2);
+  padding-left: 10px;
+}
+
+/* ---------- 文件夹箭头 ---------- */
+.tree-folder[open] > summary .folder-arrow {
+  transform: rotate(90deg);
+}
+
+.folder-arrow {
+  display: inline-block;
+  transition: transform 0.2s var(--ease);
+  font-size: 10px;
+}
+
+/* ---------- Badge 徽章 ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(183, 148, 246, 0.1));
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(183, 148, 246, 0.15);
+}
+
+/* ---------- 按钮行 ---------- */
+.button-row {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 12px;
+  flex-wrap: wrap;
+}
+
+.slim-row {
+  margin: 0;
+}
+
+.compact-form {
+  margin-bottom: 8px;
+}
+
+/* ---------- 双列网格 ---------- */
+.dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ---------- 切换行 ---------- */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.toggle-row input {
+  width: auto;
+  accent-color: var(--pink);
+}
+
+/* ---------- 内联链接按钮 ---------- */
+.inline-link {
+  margin-top: 8px;
+  color: var(--sky);
+  background: none;
+  padding: 4px 0;
+  box-shadow: none;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.inline-link:hover {
+  color: var(--pink);
+  box-shadow: none;
+  transform: none;
+}
+
+/* ============================================
+ * Phase 3: 聊天气泡 / 编辑器 / 终端 / 卡片
+ * ============================================ */
+
+/* ---------- 聊天日志容器 ---------- */
+.chat-log {
+  display: grid;
+  gap: 10px;
+  min-height: 260px;
+  max-height: 38vh;
+  overflow: auto;
+  margin-bottom: 14px;
+  padding-right: 4px;
+}
+
+/* ---------- 聊天消息气泡 ---------- */
+.chat-message {
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(183, 148, 246, 0.12);
+  background: rgba(255, 255, 255, 0.5);
+  position: relative;
+  animation: popIn 0.3s var(--bounce);
+}
+
+/* 助手消息 - 淡蓝/淡紫风格 */
+.chat-message.assistant {
+  background: linear-gradient(135deg, rgba(168, 212, 255, 0.35), rgba(220, 200, 255, 0.25));
+  border-color: rgba(91, 159, 232, 0.2);
+  border-bottom-left-radius: 6px;
+  margin-right: 16px;
+}
+
+/* 助手消息左下角小尾巴 */
+.chat-message.assistant::before {
+  content: '🐱';
+  position: absolute;
+  bottom: -2px;
+  left: -10px;
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* 用户消息 - 淡粉风格 */
+.chat-message.user {
+  background: linear-gradient(135deg, rgba(255, 184, 208, 0.3), rgba(255, 240, 179, 0.2));
+  border-color: rgba(255, 107, 157, 0.15);
+  border-bottom-right-radius: 6px;
+  margin-left: 16px;
+}
+
+/* 用户消息右下角小尾巴 */
+.chat-message.user::before {
+  content: '💬';
+  position: absolute;
+  bottom: -2px;
+  right: -10px;
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+.chat-message header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.chat-message header strong {
+  color: var(--pink);
+}
+
+.chat-message.user header strong {
+  color: var(--sky);
+}
+
+/* ---------- 消息输入框 ---------- */
+.composer {
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- 编辑器 ---------- */
+.editor {
+  min-height: 100%;
+  height: calc(100% - 52px);
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(183, 148, 246, 0.15) !important;
+}
+
+.editor:focus {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ---------- 操作面板（右列） ---------- */
+.ops-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  max-height: calc(100vh - 140px);
+  padding-right: 4px;
+}
+
+/* ---------- 工具块 (折叠面板) ---------- */
+.tool-block {
+  padding: 16px;
+  border-radius: 20px;
+  position: relative;
+  transition: all 0.3s var(--bounce);
+}
+
+details.tool-block summary {
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+details.tool-block summary::-webkit-details-marker,
+details.tool-block summary::marker {
+  display: none;
+  content: "";
+}
+
+details.tool-block summary:hover {
+  opacity: 0.8;
+}
+
+details.tool-block[open] summary {
+  margin-bottom: 16px;
+  border-bottom: 1.5px dashed rgba(183, 148, 246, 0.3);
+  padding-bottom: 12px;
+}
+
+/* 工具块装饰：每个块左上角带个小标记 */
+.tool-block::before {
+  content: '⭐';
+  position: absolute;
+  top: -6px;
+  right: 14px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.tool-block:nth-child(2)::before { content: '🔧'; }
+.tool-block:nth-child(3)::before { content: '📋'; }
+.tool-block:nth-child(4)::before { content: '🌐'; }
+
+/* ---------- 终端输出 ---------- */
+.terminal-output {
+  min-height: 100px;
+  max-height: 220px;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(111, 223, 184, 0.2);
+  background: rgba(245, 250, 248, 0.7);
+  color: #2D3436;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.compact-output {
+  min-height: 48px;
+  max-height: 60px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 搜索结果 / 任务卡片 / 网页结果 ---------- */
+.search-result,
+.task-card,
+.web-result {
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(183, 148, 246, 0.12);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.2s var(--ease);
+}
+
+.search-result:hover,
+.task-card:hover,
+.web-result:hover {
+  background: rgba(255, 255, 255, 0.65);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(183, 148, 246, 0.1);
+}
+
+/* ---------- 任务卡片头部 ---------- */
+.task-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.task-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ---------- 任务操作 ---------- */
+.task-actions {
+  margin-top: 10px;
+}
+
+/* ---------- 空状态 ---------- */
+.empty-state {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.3);
+  color: var(--muted);
+  text-align: center;
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* ---------- 项目元数据 ---------- */
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+/* ---------- 状态颜色 ---------- */
+.ok {
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.fail {
+  color: #FF6B6B;
+  font-weight: 700;
+}
+
+/* ---------- 网页链接 ---------- */
+.web-link {
+  color: var(--sky);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.web-link:hover {
+  color: var(--pink);
+  text-decoration: underline;
+}
+
+/* ============================================
+ * Phase 4: 动画关键帧 / 滚动条 / 响应式
+ * ============================================ */
+
+/* ---------- 关键帧动画 ---------- */
+
+/* 淡入上移 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 消息弹入 */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  60% {
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 浮动闪烁 */
+@keyframes float-sparkle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translateY(-15px) rotate(5deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-8px) rotate(-3deg);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translateY(-20px) rotate(8deg);
+    opacity: 0.5;
+  }
+}
+
+/* 彩虹渐变滑动 */
+@keyframes rainbow-slide {
+  0% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---------- 自定义滚动条 ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(183, 148, 246, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--pink-light), var(--lavender-light));
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--pink), var(--lavender));
+}
+
+/* ---------- 选中文本样式 ---------- */
+::selection {
+  background: rgba(255, 107, 157, 0.2);
+  color: var(--text);
+}
+
+/* ---------- 面板进入动画延迟（错开效果） ---------- */
+.explorer {
+  animation: fadeInUp 0.5s var(--ease) 0.1s both;
+}
+
+.center-column > .panel:first-child {
+  animation: fadeInUp 0.5s var(--ease) 0.2s both;
+}
+
+.center-column > .panel:last-child {
+  animation: fadeInUp 0.5s var(--ease) 0.3s both;
+}
+
+.ops-panel {
+  animation: fadeInUp 0.5s var(--ease) 0.15s both;
+}
+
+/* ---------- 响应式布局 ---------- */
+@media (max-width: 1280px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .center-column {
+    grid-template-rows: auto auto;
+  }
+
+  .ops-panel {
+    max-height: none;
+  }
+
+  .summary-strip {
+    min-width: auto;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 768px) {
+  .shell {
+    padding: 12px;
+  }
+
+  .topbar {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .panel {
+    border-radius: 18px;
+    padding: 14px;
+  }
+
+  .tool-block {
+    border-radius: 16px;
+    padding: 12px;
+  }
+
+  .summary-strip {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
+
+/* ---------- 减少运动偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+ * 🌸 CSS 完成！~ 二次元动漫风格 ~
+ * ============================================ */
